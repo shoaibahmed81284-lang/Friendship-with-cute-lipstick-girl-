@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kulsum | A K-Drama Friendship Special</title>
+  <!-- Google Fonts for Aesthetic K-Drama Vibe -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Confetti Library for the Finale -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0b0e;
+      color: #f5f5f7;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 105, 135, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.12) 0%, transparent 40%);
+    }
+
+    /* Floating subtle stars/sparkles */
+    .bg-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 77, 109, 0.08);
+      filter: blur(90px);
+      border-radius: 50%;
+      z-index: 0;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translate(-30px, -30px); }
+      100% { transform: translate(30px, 30px); }
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffb3c1;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 105, 135, 0.2);
+    }
+
+    /* Main Drama Card Container */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 480px;
+      background: rgba(20, 20, 26, 0.85);
+      border: 1px solid rgba(255, 182, 193, 0.18);
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(16px);
+      transition: all 0.5s ease;
+    }
+
+    .episode-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ff8fa3;
+      background: rgba(255, 143, 163, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 143, 163, 0.25);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .highlight {
+      color: #ff758f;
+      font-style: italic;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #cccccc;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .korean-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: #888899;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(255, 77, 109, 0.45);
+    }
+
+    /* Page/Episode Transitions */
+    .episode {
+      display: none;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .episode.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Final Proposal Buttons */
+    .choice-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 10px;
+      min-height: 60px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      padding: 12px 34px;
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #aaa;
+      padding: 12px 28px;
+      box-shadow: none;
+      transition: all 0.2s ease;
+    }
+
+    .lipstick-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <!-- Background Audio (Make sure your file is named song.mp3 in GitHub) -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Play OST</button>
+
+  <div class="card">
+    
+    <!-- INTRO / EPISODE 0 -->
+    <div class="episode active" id="ep0">
+      <span class="episode-tag">Original Drama Series • 2026</span>
+      <div class="lipstick-icon">💄✨</div>
+      <h1>The Story of <span class="highlight">Kulsum</span></h1>
+      <p>
+        Starring our favorite <span class="highlight">"Lipstick Girl"</span>. Every good K-Drama starts with an unexpected story... ready to watch ours?
+        <span class="korean-sub">우리의 이야기 (Our Story)</span>
+      </p>
+      <button class="btn" onclick="startShow()">▶ Start Episode 1</button>
+    </div>
+
+    <!-- EPISODE 1 -->
+    <div class="episode" id="ep1">
+      <span class="episode-tag">Episode 01 • Flashback</span>
+      <h1>From Classmates to <span class="highlight">Main Characters</span></h1>
+      <p>
+        Back in school, we were just classmates sharing the same benches and chaos. Somewhere between those classes and your iconic lipstick vibe, you became someone genuinely special to be around.
+        <span class="korean-sub">좋은 추억 (Good Memories)</span>
+      </p>
+      <button class="btn" onclick="nextEpisode(2)">Next Episode ➔</button>
+    </div>
+
+    <!-- EPISODE 2 (FINALE / PROPOSAL) -->
+    <div class="episode" id="ep2">
+      <span class="episode-tag">Episode 02 • Season Finale</span>
+      <h1>A New <span class="highlight">Season</span> Together?</h1>
+      <p>
+        School chapters end, but the best dramas always get renewed for a new season. <br><br>
+        <strong>Kulsum, will you be my official Best Friend?</strong> 🖤💄
+        <span class="korean-sub">우리 친한 친구 할래? (Will you be my close friend?)</span>
+      </p>
+      <div class="choice-box">
+        <button class="btn" id="yesBtn" onclick="acceptProposal()">Yes! 🖤</button>
+        <button class="btn" id="noBtn" onclick="moveNoButton()">No</button>
+      </div>
+    </div>
+
+    <!-- EPISODE 3 (AFTER SAYING YES) -->
+    <div class="episode" id="ep3">
+      <span class="episode-tag">Season 2 • Confirmed ✨</span>
+      <div class="lipstick-icon">🎬🖤💄</div>
+      <h1>Best Drama <span class="highlight">Ending Ever!</span></h1>
+      <p>
+        Knew you couldn't click "No"! 😉<br>
+        Officially locked in as friends for life, <strong>Lipstick Girl</strong>. Get ready for unlimited laughs, drama, and good times ahead!
+        <span class="korean-sub">영원한 친구 (Friends Forever)</span>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    // Start Episode 1 & Auto-play Music
+    function startShow() {
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.innerText = "⏸ Pause OST";
+      }).catch(() => {
+        // Fallback if browser blocks autoplay
+        musicBtn.innerText = "🎵 Play OST";
+      });
+      nextEpisode(1);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.innerText = "🎵 Play OST";
+      } else {
+        music.play();
+        musicBtn.innerText = "⏸ Pause OST";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function nextEpisode(epNumber) {
+      document.querySelectorAll('.episode').forEach(ep => {
+        ep.classList.remove('active');
+      });
+      document.getElementById('ep' + epNumber).classList.add('active');
+    }
+
+    // Runaway "No" Button Logic
+    const noTexts = ["Are you sure?", "Nice try 😜", "Not an option!", "Click Yes!", "Error 404 💄"];
+    let clickCount = 0;
+
+    function moveNoButton() {
+      const noBtn = document.getElementById('noBtn');
+      
+      // Change button text playfully
+      noBtn.innerText = noTexts[clickCount % noTexts.length];
+      clickCount++;
+
+      // Move button to a random safe spot on screen
+      noBtn.style.position = 'fixed';
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+      
+      const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // Celebration when she clicks Yes
+    function acceptProposal() {
+      // Hide the runaway No button if it moved outside the card
+      document.getElementById('noBtn').style.display = 'none';
+      
+      nextEpisode(3);
+
+      // Trigger Aesthetic Pink & White Confetti
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff4d6d', '#ffb3c1', '#ffffff', '#c9184a']
+      });
+    }
+  </script>
+
+</body>
+</html>
